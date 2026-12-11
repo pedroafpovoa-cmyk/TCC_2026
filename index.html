@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lendas do Futebol | Hall da Fama (1956-2026)</title>
-    <!-- Ícones via CDN (FontAwesome) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -370,6 +370,7 @@
             .modal-grid {
                 grid-template-columns: 1fr;
             }
+
             .modal-profile-header {
                 flex-direction: column;
                 text-align: center;
@@ -470,11 +471,13 @@
         }
     </style>
 </head>
+
 <body>
 
     <header>
         <h1>Hall da Fama do Futebol</h1>
-        <p>Os maiores craques da história do esporte de 1956 a 2026. Clique em qualquer jogador para ver sua trajetória detalhada.</p>
+        <p>Os maiores craques da história do esporte de 1956 a 2026. Clique em qualquer jogador para ver sua trajetória
+            detalhada.</p>
         <div class="search-container">
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="text" id="searchInput" placeholder="Pesquisar por jogador, ano ou clube...">
@@ -490,7 +493,8 @@
             <div class="ranking-title">
                 <i class="fa-solid fa-trophy"></i> Ranking de Destaques Históricos
             </div>
-            <div class="ranking-subtitle">Jogadores com mais aparições na lista de melhores do ano e Bolas de Ouro (1956–2026)</div>
+            <div class="ranking-subtitle">Jogadores com mais aparições na lista de melhores do ano e Bolas de Ouro
+                (1956–2026)</div>
             <div class="ranking-grid" id="rankingGrid">
                 <!-- Gerado por JS -->
             </div>
@@ -533,11 +537,169 @@
                 <div class="reason-text" id="modalBestReason">-</div>
             </div>
             <div class="reason-section ballon-doro-reason" id="modalBallonDorContainer" style="display: none;">
-                <div class="reason-title"><i class="fa-solid fa-circle-exclamation"></i> Motivo de não ter ganhado a Bola de Ouro</div>
+                <div class="reason-title"><i class="fa-solid fa-circle-exclamation"></i> Motivo de não ter ganhado a
+                    Bola de Ouro</div>
                 <div class="reason-text" id="modalBallonDorReason">-</div>
             </div>
         </div>
     </div>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #0F1420; /* Fundo da página igual ao da imagem */
+            color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Estilo do Card baseado nos blocos da imagem */
+        .form-card {
+            background-color: #121622;
+            border: 1px solid #22283A;
+            border-radius: 16px;
+            padding: 32px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        /* Destaque em laranja como os números #1, #2... */
+        .badge {
+            color: #F58216;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .form-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .form-subtitle {
+            font-size: 0.875rem;
+            color: #94A3B8; /* Cinza do texto secundário ("8 aparições") */
+            margin-top: 2px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #E2E8F0;
+        }
+
+        input[type="email"],
+        textarea {
+            background-color: #0B0E17;
+            border: 1px solid #22283A;
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        input[type="email"]::placeholder,
+        textarea::placeholder {
+            color: #64748B;
+        }
+
+        /* Borda laranja ao clicar no campo */
+        input[type="email"]:focus,
+        textarea:focus {
+            border-color: #F58216;
+            box-shadow: 0 0 0 3px rgba(245, 130, 22, 0.15);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Botão principal em laranja */
+        button[type="submit"] {
+            background-color: #F58216;
+            color: #0F1420;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 4px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #FF942E;
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <div class="form-header">
+            <span class="badge">#1</span>
+            <div>
+                <h2 class="form-title">Envie uma mensagem</h2>
+                <p class="form-subtitle">Preencha os campos abaixo para entrar em contato</p>
+            </div>
+        </div>
+
+        <form action="https://formspree.io/f/xrpkzjdo" method="POST">
+            <label>
+                Your email:
+                <input type="email" name="email" placeholder="seuemail@exemplo.com" required>
+            </label>
+            <label>
+                Your message:
+                <textarea name="message" placeholder="Escreva sua mensagem aqui..." required></textarea>
+            </label>
+            <!-- your other form fields go here -->
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+</body>
+</html>
 
     <footer>
         &copy; 2026 Hall da Fama do Futebol &bull; Todos os direitos reservados.
@@ -2053,7 +2215,7 @@
             }
 
             const filtered = historyData.map(era => {
-                const matchedPlayers = era.players.filter(p => 
+                const matchedPlayers = era.players.filter(p =>
                     p.name.toLowerCase().includes(term) ||
                     p.fullName.toLowerCase().includes(term) ||
                     p.teams.some(t => t.toLowerCase().includes(term)) ||
@@ -2081,7 +2243,7 @@
         const modalBallonDorContainer = document.getElementById('modalBallonDorContainer');
         const modalBallonDorReason = document.getElementById('modalBallonDorReason');
 
-        window.openPlayerModal = function(year, playerIndex) {
+        window.openPlayerModal = function (year, playerIndex) {
             const eraObj = historyData.find(e => e.year === year);
             if (!eraObj) return;
             const player = eraObj.players[playerIndex];
@@ -2134,6 +2296,8 @@
                 closeModal();
             }
         });
+
     </script>
 </body>
+
 </html>
