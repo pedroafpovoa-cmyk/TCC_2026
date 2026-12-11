@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lendas do Futebol | Hall da Fama (1956-2026)</title>
+    <!-- Ícones via CDN (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #131c2e;
+            --card-hover: #1a2640;
+            --gold: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem 2rem 1rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(to bottom, rgba(19, 28, 46, 0.8), transparent);
+        }
+
+        header h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 30%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 1.5rem auto 0 auto;
+            position: relative;
+            padding: 0 1rem;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        main {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            flex: 1;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .era-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .era-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 158, 11, 0.4);
+            background-color: var(--card-hover);
+        }
+
+        .era-year {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .era-year span {
+            font-size: 0.75rem;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--gold);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .player-entry {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .player-entry:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .player-entry:hover .player-name {
+            color: var(--gold);
+        }
+
+        .player-role {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+        }
+
+        .player-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: color 0.2s;
+        }
+
+        .player-name i {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .player-entry:hover .player-name i {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        /* Ranking Section Styles */
+        .ranking-section {
+            max-width: 1400px;
+            width: 100%;
+            margin: 3rem auto 1rem auto;
+            padding: 2rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .ranking-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .ranking-title i {
+            color: var(--gold);
+        }
+
+        .ranking-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .ranking-card {
+            background: rgba(11, 15, 25, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ranking-position {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gold);
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .ranking-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .ranking-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 15, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #162238;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: var(--text-main);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--gold);
+        }
+
+        .modal-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.25rem;
+        }
+
+        .modal-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            background: var(--bg-color);
+        }
+
+        .modal-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .modal-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .info-box {
+            background: rgba(11, 15, 25, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .info-box-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .info-box-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .clubs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .club-badge-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .reason-section {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(19, 28, 46, 0.4) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .reason-section.ballon-doro-reason {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(19, 28, 46, 0.4) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .reason-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ballon-doro-reason .reason-title {
+            color: #ef4444;
+        }
+
+        .reason-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: var(--card-bg);
+            margin-top: auto;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Hall da Fama do Futebol</h1>
+        <p>Os maiores craques da história do esporte de 1956 a 2026. Clique em qualquer jogador para ver sua trajetória detalhada.</p>
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Pesquisar por jogador, ano ou clube...">
+        </div>
+    </header>
+
+    <main>
+        <div class="timeline-grid" id="timelineGrid"></div>
+        <div class="no-results" id="noResults">Nenhum jogador ou ano encontrado para a sua busca.</div>
+
+        <!-- Seção de Ranking Geral -->
+        <section class="ranking-section">
+            <div class="ranking-title">
+                <i class="fa-solid fa-trophy"></i> Ranking de Destaques Históricos
+            </div>
+            <div class="ranking-subtitle">Jogadores com mais aparições na lista de melhores do ano e Bolas de Ouro (1956–2026)</div>
+            <div class="ranking-grid" id="rankingGrid">
+                <!-- Gerado por JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal do Jogador -->
+    <div class="modal-overlay" id="playerModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-profile-header">
+                <img src="" alt="Foto do Jogador" class="modal-avatar" id="modalAvatar">
+                <div>
+                    <div class="modal-subtitle" id="modalSubtitle">Ano 1958</div>
+                    <div class="modal-title" id="modalTitle">Nome do Jogador</div>
+                </div>
+            </div>
+            <div class="modal-grid">
+                <div class="info-box">
+                    <div class="info-box-label">Nome Completo</div>
+                    <div class="info-box-value" id="modalFullName">-</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-label">Data de Nascimento</div>
+                    <div class="info-box-value" id="modalBirth">-</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-label">Nacionalidade</div>
+                    <div class="info-box-value" id="modalNationality">-</div>
+                </div>
+                <div class="info-box full-width" style="grid-column: 1 / -1;">
+                    <div class="info-box-label">Principais Clubes</div>
+                    <div class="clubs-container" id="modalTeamsContainer">
+                        <!-- Gerado via JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="reason-section">
+                <div class="reason-title"><i class="fa-solid fa-star"></i> Motivo de ter sido o melhor do ano</div>
+                <div class="reason-text" id="modalBestReason">-</div>
+            </div>
+            <div class="reason-section ballon-doro-reason" id="modalBallonDorContainer" style="display: none;">
+                <div class="reason-title"><i class="fa-solid fa-circle-exclamation"></i> Motivo de não ter ganhado a Bola de Ouro</div>
+                <div class="reason-text" id="modalBallonDorReason">-</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Hall da Fama do Futebol &bull; Todos os direitos reservados.
+    </footer>
+
+    <script>
+        const historyData = [
+            {
+                year: 1956,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Stanley Matthews",
+                        fullName: "Sir Stanley Matthews",
+                        birth: "01/02/1915",
+                        nationality: "Inglesa",
+                        teams: ["Blackpool", "Stoke City", "Seleção Inglesa"],
+                        bestReason: "O primeiro vencedor histórico da Bola de Ouro, lendário pela longevidade, dribles fantásticos pela ponta e extrema elegância em campo.",
+                        wonBallonDor: true,
+                        photo: "https://editorial.uefa.com/resources/021d-0f8a84a56610-0d09ce85578a-1000/sir_stanley_matthews_with_his_1953_fa_cup_winners_medal.jpeg"
+                    }
+                ]
+            },
+            {
+                year: 1957,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Alfredo Di Stéfano",
+                        fullName: "Alfredo Stéfano Di Stéfano Laulhé",
+                        birth: "04/07/1926",
+                        nationality: "Argentina / Espanhola",
+                        teams: ["River Plate", "Real Madrid", "Seleção Argentina", "Seleção Espanhola"],
+                        bestReason: "Conquistou sua primeira Bola de Ouro após liderar o Real Madrid com maestria absoluta e inteligência tática incomparável.",
+                        wonBallonDor: true,
+                        photo: "https://c.files.bbci.co.uk/DF12/production/_114060175_gettyimages-451803678.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1958,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Pelé",
+                        fullName: "Edson Arantes do Nascimento",
+                        birth: "23/10/1940",
+                        nationality: "Brasileira",
+                        teams: ["Santos", "New York Cosmos", "Seleção Brasileira"],
+                        bestReason: "Com apenas 17 anos, encantou o mundo na Copa do Mundo da Suécia, marcando gols históricos e conduzindo o Brasil ao seu primeiro título mundial.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Na época, a Bola de Ouro era restrita exclusivamente a jogadores europeus que atuavam na Europa, o que impedia jogadores sul-americanos de concorrer ao prêmio.",
+                        photo: "https://static.poder360.com.br/uploads/2022/12/pele-comemora-gol-848x477.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Raymond Kopa",
+                        fullName: "Raymond Kopa",
+                        birth: "13/10/1931",
+                        nationality: "Francesa",
+                        teams: ["Stade de Reims", "Real Madrid", "Seleção Francesa"],
+                        bestReason: "Venceu a Bola de Ouro de 1958 após grande temporada pelo Real Madrid e excelente desempenho na Copa do Mundo.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0T62eNzYQMZKwjBCd-14647So4Q0b8l312mq99x7zRBG4v990nEiHi0M&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1959,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Alfredo Di Stéfano",
+                        fullName: "Alfredo Stéfano Di Stéfano Laulhé",
+                        birth: "04/07/1926",
+                        nationality: "Argentina / Espanhola",
+                        teams: ["River Plate", "Real Madrid", "Seleção Argentina", "Seleção Espanhola"],
+                        bestReason: "Liderou o Real Madrid na conquista de mais uma Taça dos Campeões Europeus sendo o cérebro e alma da equipe galáctica da época.",
+                        wonBallonDor: true,
+                        photo: "https://c.files.bbci.co.uk/DF12/production/_114060175_gettyimages-451803678.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1960,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Pelé",
+                        fullName: "Edson Arantes do Nascimento",
+                        birth: "23/10/1940",
+                        nationality: "Brasileira",
+                        teams: ["Santos", "Seleção Brasileira"],
+                        bestReason: "Manteve nível estratosférico pelo Santos, sendo artilheiro implacável e o principal embaixador do futebol arte pelo planeta.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Na época, a Bola de Ouro era restrita exclusivamente a jogadores europeus que atuavam na Europa, o que impedia jogadores sul-americanos de concorrer ao prêmio.",
+                        photo: "https://static.poder360.com.br/uploads/2022/12/pele-comemora-gol-848x477.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Luis Suárez",
+                        fullName: "Luis Suárez Miramontes",
+                        birth: "02/05/1935",
+                        nationality: "Espanhola",
+                        teams: ["Barcelona", "Inter de Milão", "Seleção Espanhola"],
+                        bestReason: "Conquistou a Bola de Ouro de 1960 graças à sua excepcional visão de jogo, elegância e protagonismo no Barcelona.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGuUwz2KI72xzMpnMceTAy7nlJY03TVvcuyJvoDwAY7rJ2ZSMlZsk-vyY&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1961,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Pelé",
+                        fullName: "Edson Arantes do Nascimento",
+                        birth: "23/10/1940",
+                        nationality: "Brasileira",
+                        teams: ["Santos", "Seleção Brasileira"],
+                        bestReason: "Conquistou o Campeonato Paulista e o Torneio Rio-São Paulo com o Santos, marcando gols fantásticos e consolidando seu reinado global.",
+                        wonBallonDor: false,
+                        ballonDorReason: "As regras vigentes da revista France Football limitavam o prêmio a atletas nascidos na Europa, excluindo astros de outros continentes.",
+                        photo: "https://static.poder360.com.br/uploads/2022/12/pele-comemora-gol-848x477.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Omar Sívori",
+                        fullName: "Enrique Omar Sívori",
+                        birth: "02/10/1935",
+                        nationality: "Argentina / Italiana",
+                        teams: ["River Plate", "Juventus", "Seleção Argentina", "Seleção Italiana"],
+                        bestReason: "Brilhou intensamente com a camisa da Juventus na Itália, o que lhe rendeu a conquista da Bola de Ouro.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn58fhHdjKdGK6CzVXG4y7R09ZJxsJ8QqeBJcSyfVgWVAs-JSOiXK4GNz5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1962,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Garrincha",
+                        fullName: "Manuel Francisco dos Santos",
+                        birth: "28/10/1933",
+                        nationality: "Brasileira",
+                        teams: ["Botafogo", "Seleção Brasileira"],
+                        bestReason: "Assumiu o protagonismo absoluto na Copa do Mundo de 1962 no Chile após a lesão de Pelé, entortando zagueiros e conduzindo o Brasil ao bi.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Como atuava no Brasil e o prêmio da época era restrito aos gramados e passaportes europeus, Garrincha não era elegível.",
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5lxKX25E7E2_A7OrDEd3BEqeM3oRnrSgFfMc0L0yK-qeDiSlXcGQC6aU&s=10"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Josef Masopust",
+                        fullName: "Josef Masopust",
+                        birth: "09/02/1931",
+                        nationality: "Tchecoslovaca",
+                        teams: ["Dukla Praga", "Seleção Tchecoslovaca"],
+                        bestReason: "Conduziu a seleção da Tchecoslováquia ao vice-campeonato na Copa do Mundo de 1962, exibindo técnica refinada no meio-campo.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShkiXJ3FreVP9F9e6nOIP3giKhRK3-nmYpxMfhmJUQ9Q&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1963,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Lev Yashin",
+                        fullName: "Lev Ivanovich Yashin",
+                        birth: "22/10/1929",
+                        nationality: "Soviética",
+                        teams: ["Dínamo de Moscou", "Seleção Soviética"],
+                        bestReason: "O 'Aranha Negra' revolucionou a posição de goleiro com defesas milagrosas e tornou-se até hoje o único arqueiro da história a vencer a Bola de Ouro.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPivBy7mh_W6FpW2Jdp8oGUWTdimjn9yOJYhY4L5oOXcX2GydcW-xlcfg&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1964,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Pelé",
+                        fullName: "Edson Arantes do Nascimento",
+                        birth: "23/10/1940",
+                        nationality: "Brasileira",
+                        teams: ["Santos", "Seleção Brasileira"],
+                        bestReason: "Dominou o futebol sul-americano e mundial com o Santos, empilhando taças e exibições irrepreensíveis.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Restrições regulamentares da época impediam que jogadores fora do futebol europeu recebessem votos para a Bola de Ouro.",
+                        photo: "https://static.poder360.com.br/uploads/2022/12/pele-comemora-gol-848x477.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Denis Law",
+                        fullName: "Denis Law",
+                        birth: "24/02/1940",
+                        nationality: "Escocesa",
+                        teams: ["Manchester City", "Manchester United", "Seleção Escocesa"],
+                        bestReason: "Fez uma temporada impressionante pelo Manchester United, consolidando-se como um dos atacantes mais temidos da Europa.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsnaP3uKQGmnVvmB_WY8PC5P4C_se_W2c_X_HqpTM-HeQLtSXy44nk7vI&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1965,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Eusébio",
+                        fullName: "Eusébio da Silva Ferreira",
+                        birth: "25/01/1942",
+                        nationality: "Portuguesa",
+                        teams: ["Benfica", "Seleção Portuguesa"],
+                        bestReason: "A 'Pantera Negra' comandou o Benfica rumo ao topo da Europa com sua velocidade explosiva, força física formidável e chute potente.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd94gDFTR28K6krJpyRXF7nWuF-JBpGuXq7ufzHCgGJWVazDdamyAlXmB8&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1966,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Bobby Charlton",
+                        fullName: "Sir Robert Charlton",
+                        birth: "11/10/1937",
+                        nationality: "Inglesa",
+                        teams: ["Manchester United", "Seleção Inglesa"],
+                        bestReason: "Foi o grande maestro da Inglaterra na conquista inédita da Copa do Mundo de 1966 em Wembley, além de brilhar intensamente no Manchester United.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3RcMkjnCP_IG91Yltc3QxPwY7Hd76NVjUZ6UO9os8qoIUkl4CvzHrh34&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1967,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "George Best",
+                        fullName: "George Best",
+                        birth: "22/05/1946",
+                        nationality: "Nordirlandesa",
+                        teams: ["Manchester United", "Seleção da Irlanda do Norte"],
+                        bestReason: "O 'Quinto Beatle' encantou o planeta com dribles desconcertantes, genialidade pura e liderança técnica na conquista europeia do Manchester United.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Apesar de seu talento monumental, a concorrência e critérios de votação da época acabaram premiando Flórián Albert.",
+                        photo: "https://efemeridesdoefemello.com/wp-content/uploads/2015/11/25nov15.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Flórián Albert",
+                        fullName: "Flórián Albert",
+                        birth: "15/09/1941",
+                        nationality: "Húngara",
+                        teams: ["Ferencváros", "Seleção Húngara"],
+                        bestReason: "Desfilou classe, inteligência tática e categoria ímpar vestindo a camisa do Ferencváros e da Hungria.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwG_l0lPaSRCPSEMQtTTlb-RP19k894KU87EY9LLpD436H6p-jPybhZrg&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1968,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "George Best",
+                        fullName: "George Best",
+                        birth: "22/05/1946",
+                        nationality: "Nordirlandesa",
+                        teams: ["Manchester United", "Seleção da Irlanda do Norte"],
+                        bestReason: "Foi o herói da final da Liga dos Campeões da UEFA de 1968 pelo Manchester United, coroando um ano mágico de pura magia em campo.",
+                        wonBallonDor: true,
+                        photo: "https://cdn.artphotolimited.com/images/5f60bc53bd40b8173f11e855/1000x1000/george-best-manchester-united.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1969,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Gianni Rivera",
+                        fullName: "Giovanni Rivera",
+                        birth: "18/08/1943",
+                        nationality: "Italiana",
+                        teams: ["Milan", "Seleção Italiana"],
+                        bestReason: "O 'Golden Boy' italiano conduziu o Milan ao título da Copa dos Campeões com extrema elegância, passes milimétricos e inteligência tática.",
+                        wonBallonDor: true,
+                        photo: "https://upload.wikimedia.org/wikipedia/commons/8/82/Gianni_Rivera_-_AC_Milan_%28San_Siro%2C_January_1971%29_%28cropped%29.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1970,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Pelé",
+                        fullName: "Edson Arantes do Nascimento",
+                        birth: "23/10/1940",
+                        nationality: "Brasileira",
+                        teams: ["Santos", "Seleção Brasileira"],
+                        bestReason: "Coroou sua carreira com a conquista da Copa do Mundo do México em 1970, integrando o que é considerada a maior seleção de todos os tempos.",
+                        wonBallonDor: false,
+                        ballonDorReason: "As normas vigentes da Bola de Ouro excluíam atletas que não atuassem em clubes do continente europeu.",
+                        photo: "https://static.poder360.com.br/uploads/2022/12/pele-comemora-gol-848x477.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Gerd Müller",
+                        fullName: "Gerhard Müller",
+                        birth: "03/11/1945",
+                        nationality: "Alemã",
+                        teams: ["Bayern de Munique", "Seleção Alemã"],
+                        bestReason: "O 'Der Bomber' foi uma máquina implacável de gols pelo Bayern e pela Alemanha Ocidental, decisivo em todas as competições.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCyAxkb4ofjgI6fl2JazQmh7dCe4MPMnxPc9wYRZrPtzmIdSXfAht4Jlk&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1971,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Johan Cruyff",
+                        fullName: "Hendrik Johannes Cruijff",
+                        birth: "25/04/1947",
+                        nationality: "Holandesa",
+                        teams: ["Ajax", "Barcelona", "Seleção Holandesa"],
+                        bestReason: "Liderou a revolução tática do Futebol Total com o Ajax, conquistando a Taça dos Campeões e encantando o mundo com sua genialidade.",
+                        wonBallonDor: true,
+                        photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg/250px-Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1972,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Johan Cruyff",
+                        fullName: "Hendrik Johannes Cruijff",
+                        birth: "25/04/1947",
+                        nationality: "Holandesa",
+                        teams: ["Ajax", "Barcelona", "Seleção Holandesa"],
+                        bestReason: "Brilhou intensamente na conquista do bicampeonato europeu pelo Ajax, mostrando domínio absoluto e visão de jogo futurista.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Neste ano específico, Franz Beckenbauer levou a melhor na votação da Bola de Ouro após liderar a Alemanha na Eurocopa.",
+                        photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg/250px-Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Franz Beckenbauer",
+                        fullName: "Franz Anton Beckenbauer",
+                        birth: "11/09/1945",
+                        nationality: "Alemã",
+                        teams: ["Bayern de Munique", "Hamburgo", "Seleção Alemã"],
+                        bestReason: "O 'Kaiser' reinou absoluto na zaga e no meio-campo, conquistando a Eurocopa com a Alemanha e a Bundesliga com o Bayern.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZOstYOTeE2anO-58s2URPjG4wPFtoiXOKE1KkW-9PFcB32EXrGKAWzal4&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1973,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Johan Cruyff",
+                        fullName: "Hendrik Johannes Cruijff",
+                        birth: "25/04/1947",
+                        nationality: "Holandesa",
+                        teams: ["Ajax", "Barcelona", "Seleção Holandesa"],
+                        bestReason: "Conquistou o tricampeonato europeu seguido com o Ajax e transferiu-se para o Barcelona, revolucionando o futebol espanhol instantaneamente.",
+                        wonBallonDor: true,
+                        photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg/250px-Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1974,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Johan Cruyff",
+                        fullName: "Hendrik Johannes Cruijff",
+                        birth: "25/04/1947",
+                        nationality: "Holandesa",
+                        teams: ["Ajax", "Barcelona", "Seleção Holandesa"],
+                        bestReason: "Foi o cérebro da inesquecível 'Laranja Mecânica' vice-campeã mundial e ícone máximo do esporte na geração de ouro holandesa.",
+                        wonBallonDor: true,
+                        photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg/250px-Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1975,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Johan Cruyff",
+                        fullName: "Hendrik Johannes Cruijff",
+                        birth: "25/04/1947",
+                        nationality: "Holandesa",
+                        teams: ["Ajax", "Barcelona", "Seleção Holandesa"],
+                        bestReason: "Manteve exibições mágicas pelo Barcelona e pela Holanda, ditando o ritmo de qualquer partida com inteligência inigualável.",
+                        wonBallonDor: false,
+                        ballonDorReason: "O desempenho goleador e impacto de Oleg Blokhin pelo Dínamo de Kiev na Europa convenceu os votantes da revista francesa.",
+                        photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg/250px-Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Oleg Blokhin",
+                        fullName: "Oleg Vladimirovich Blokhin",
+                        birth: "05/11/1952",
+                        nationality: "Soviétrica",
+                        teams: ["Dínamo de Kiev", "Seleção Soviética"],
+                        bestReason: "Velocidade impressionante e gols decisivos que levaram o Dínamo de Kiev ao topo da Europa, desbancando concorrentes de peso.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm59XdKqrVMyADmHXOrya3-Fyh1jnknKMNaORKClfgSzk7dNYI-DHLMlin&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1976,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Franz Beckenbauer",
+                        fullName: "Franz Anton Beckenbauer",
+                        birth: "11/09/1945",
+                        nationality: "Alemã",
+                        teams: ["Bayern de Munique", "Seleção Alemã"],
+                        bestReason: "Exemplo máximo de elegância na criação de jogadas a partir da defesa, liderando o Bayern ao tricampeonato europeu consecutivo.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZOstYOTeE2anO-58s2URPjG4wPFtoiXOKE1KkW-9PFcB32EXrGKAWzal4&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1977,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Kevin Keegan",
+                        fullName: "Joseph Kevin Keegan",
+                        birth: "14/02/1951",
+                        nationality: "Inglesa",
+                        teams: ["Liverpool", "Hamburgo", "Seleção Inglesa"],
+                        bestReason: "Motor incansável, raça pura e liderança técnica no ataque, sendo fundamental nas grandes conquistas do Liverpool na época.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Allan Simonsen acabou levando a Bola de Ouro daquele ano devido à sua campanha memorável pelo Borussia Mönchengladbach.",
+                        photo: "https://i0.wp.com/thesefootballtimes.co/wp-content/uploads/2020/04/keegan.jpg?fit=1800%2C1277&ssl=1"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Allan Simonsen",
+                        fullName: "Allan Simonsen",
+                        birth: "15/12/1952",
+                        nationality: "Dinamarquesa",
+                        teams: ["Borussia Mönchengladbach", "Barcelona", "Seleção Dinamarquesa"],
+                        bestReason: "Atuação exuberante e dribles fulminantes pelo Borussia Mönchengladbach, levando o clube à final da Taça dos Campeões.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3x61IwSvStr0ARJZRMjVZWO-A7-BTaGccnN5_DyoVo8XyVecT9mHx_A4&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1978,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Mario Kempes",
+                        fullName: "Mario Alberto Kempes",
+                        birth: "15/07/1954",
+                        nationality: "Argentina",
+                        teams: ["Rosário Central", "Valencia", "Seleção Argentina"],
+                        bestReason: "O 'Matador' foi o artilheiro e craque absoluto da Copa do Mundo de 1978, carregando a Argentina rumo ao seu primeiro título mundial em casa.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Até 1995, a Bola de Ouro era restrita exclusivamente a jogadores de nacionalidade europeia, impedindo sul-americanos de ganhá-la.",
+                        photo: "https://m.media-amazon.com/images/M/MV5BY2NiODQ1YzYtMjA4MS00MzdhLTk4YmItZWI2OWQzM2VmMjY1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Kevin Keegan",
+                        fullName: "Joseph Kevin Keegan",
+                        birth: "14/02/1951",
+                        nationality: "Inglesa",
+                        teams: ["Liverpool", "Hamburgo", "Seleção Inglesa"],
+                        bestReason: "Brilhou intensamente no futebol alemão com a camisa do Hamburgo, conquistando o prêmio máximo individual europeu.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTiG72XPjhlUFL1ceKctnPo7QkKJn6GWrP42g8lSXMwiz_MyyhqPloIvE&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1979,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Kevin Keegan",
+                        fullName: "Joseph Kevin Keegan",
+                        birth: "14/02/1951",
+                        nationality: "Inglesa",
+                        teams: ["Liverpool", "Hamburgo", "Seleção Inglesa"],
+                        bestReason: "Conquistou o bicampeonato consecutivo da Bola de Ouro com exibições de gala e entrega física admirável no Hamburgo.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTiG72XPjhlUFL1ceKctnPo7QkKJn6GWrP42g8lSXMwiz_MyyhqPloIvE&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1980,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Karl-Heinz Rummenigge",
+                        fullName: "Karl-Heinz Rummenigge",
+                        birth: "25/09/1955",
+                        nationality: "Alemã",
+                        teams: ["Bayern de Munique", "Inter de Milão", "Seleção Alemã"],
+                        bestReason: "Artilheiro letal e driblador imparável, foi a grande figura na conquista da Eurocopa pela Alemanha Ocidental e destaque do Bayern.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA5C32ySOP-qrnPeS_DbIQ3I4YQYdZKwxGzt3I5ZrgEPyFEwYyBTc10-U4&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1981,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Karl-Heinz Rummenigge",
+                        fullName: "Karl-Heinz Rummenigge",
+                        birth: "25/09/1955",
+                        nationality: "Alemã",
+                        teams: ["Bayern de Munique", "Inter de Milão", "Seleção Alemã"],
+                        bestReason: "Bizuou o prêmio da Bola de Ouro de forma consecutiva com exibições espetaculares na Bundesliga e torneios internacionais.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA5C32ySOP-qrnPeS_DbIQ3I4YQYdZKwxGzt3I5ZrgEPyFEwYyBTc10-U4&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1982,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Zico",
+                        fullName: "Arthur Antunes Coimbra",
+                        birth: "03/03/1953",
+                        nationality: "Brasileira",
+                        teams: ["Flamengo", "Udinese", "Seleção Brasileira"],
+                        bestReason: "O 'Galinho de Quintino' viveu o ápice técnico na era de ouro do Flamengo e na inesquecível Seleção Brasileira de 1982, desfilando genialidade.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Regras da época excluíam jogadores que atuavam fora do continente europeu da premiação da France Football.",
+                        photo: "https://cdn.folhape.com.br/img/c/1200/900/dn_arquivo/2023/03/zico-10.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Paolo Rossi",
+                        fullName: "Paolo Rossi",
+                        birth: "23/09/1956",
+                        nationality: "Italiana",
+                        teams: ["Juventus", "Milan", "Seleção Italiana"],
+                        bestReason: "Foi o herói improvável e artilheiro da Copa do Mundo de 1982, guiando a Itália ao tricampeonato mundial na Espanha.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa7OMuxwZIfULqsKKMf20983J77_WthEDsPaFsF8lYsWlYJqpsdS_Q5YGn&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1983,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Michel Platini",
+                        fullName: "Michel Platini",
+                        birth: "21/06/1955",
+                        nationality: "Francesa",
+                        teams: ["Nancy", "Juventus", "Seleção Francesa"],
+                        bestReason: "Meio-campista refinado e artilheiro nato, conduziu a Juventus e a França com uma classe intelectual e técnica raríssimas.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKKJRU8rfdXPxr0HS-fRVaJ4cBafSZL9eumEvkuNVGGOza_ZZgzJxOvRk&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1984,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Michel Platini",
+                        fullName: "Michel Platini",
+                        birth: "21/06/1955",
+                        nationality: "Francesa",
+                        teams: ["Nancy", "Juventus", "Seleção Francesa"],
+                        bestReason: "Teve uma atuação monumental na Eurocopa de 1984, marcando gols históricos e levando a França ao título continental.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKKJRU8rfdXPxr0HS-fRVaJ4cBafSZL9eumEvkuNVGGOza_ZZgzJxOvRk&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1985,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Michel Platini",
+                        fullName: "Michel Platini",
+                        birth: "21/06/1955",
+                        nationality: "Francesa",
+                        teams: ["Nancy", "Juventus", "Seleção Francesa"],
+                        bestReason: "Conquistou o tricampeonato consecutivo da Bola de Ouro, confirmando seu status de gênio absoluto do futebol mundial na década.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKKJRU8rfdXPxr0HS-fRVaJ4cBafSZL9eumEvkuNVGGOza_ZZgzJxOvRk&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1986,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Diego Maradona",
+                        fullName: "Diego Armando Maradona",
+                        birth: "30/10/1960",
+                        nationality: "Argentina",
+                        teams: ["Boca Juniors", "Barcelona", "Napoli", "Seleção Argentina"],
+                        bestReason: "Protagonizou a atuação individual mais dominante da história das Copas do Mundo, carregando a Argentina ao título mundial no México com a 'Mano de Dios' e o 'Gol do Século'.",
+                        wonBallonDor: false,
+                        ballonDorReason: "A elegibilidade da Bola de Ouro era restrita exclusivamente a jogadores europeus, o que impediu Maradona de receber o prêmio.",
+                        photo: "https://cdn.artphotolimited.com/images/5f60bc53bd40b8173f11e855/1000x1000/diego-maradona-playing-for-argentina-in-1986.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Igor Belanov",
+                        fullName: "Igor Ivanovich Belanov",
+                        birth: "25/09/1960",
+                        nationality: "Soviétrica",
+                        teams: ["Dínamo de Kiev", "Seleção Soviética"],
+                        bestReason: "Destaque do Dínamo de Kiev campeão da Recopa Europeia e grande atuação pela União Soviética na Copa do Mundo.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh0G4VSQFeZnufCM_Z84Ju3gm_tntG7xjXoaim27NvdxyhvlSiF2kZPCFK&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1987,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Ruud Gullit",
+                        fullName: "Ruud Gullit",
+                        birth: "01/09/1962",
+                        nationality: "Holandesa",
+                        teams: ["PSV", "Milan", "Seleção Holandesa"],
+                        bestReason: "Atleta total, combinando força física impressionante, técnica refinada e liderança tática na inesquecível escola holandesa.",
+                        wonBallonDor: true,
+                        photo: "https://static.wixstatic.com/media/783e64_81e3fa22adb34d0e9c6ac2a8ae1a17c2~mv2.jpg/v1/fill/w_568,h_562,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/783e64_81e3fa22adb34d0e9c6ac2a8ae1a17c2~mv2.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1988,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Marco van Basten",
+                        fullName: "Marcel van Basten",
+                        birth: "31/10/1964",
+                        nationality: "Holandesa",
+                        teams: ["Ajax", "Milan", "Seleção Holandesa"],
+                        bestReason: "Marcou um dos gols mais espetaculares da história na final da Eurocopa de 1988, liderando a Holanda ao título com elegância letal.",
+                        wonBallonDor: true,
+                        photo: "https://static.wixstatic.com/media/783e64_82380db26f53489babf8d2da6ecee465~mv2.jpg/v1/fill/w_568,h_816,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/783e64_82380db26f53489babf8d2da6ecee465~mv2.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1989,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Marco van Basten",
+                        fullName: "Marcel van Basten",
+                        birth: "31/10/1964",
+                        nationality: "Holandesa",
+                        teams: ["Ajax", "Milan", "Seleção Holandesa"],
+                        bestReason: "Conquistou a Copa dos Campeões pelo Milan com atuações memoráveis e gols decisivos, sendo o centroavante definitivo da época.",
+                        wonBallonDor: true,
+                        photo: "https://static.wixstatic.com/media/783e64_82380db26f53489babf8d2da6ecee465~mv2.jpg/v1/fill/w_568,h_816,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/783e64_82380db26f53489babf8d2da6ecee465~mv2.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1990,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Diego Maradona",
+                        fullName: "Diego Armando Maradona",
+                        birth: "30/10/1960",
+                        nationality: "Argentina",
+                        teams: ["Boca Juniors", "Barcelona", "Napoli", "Seleção Argentina"],
+                        bestReason: "Conduziu o Napoli ao seu segundo scudetto histórico na Itália e levou uma Argentina desacreditada à final da Copa do Mundo na Itália.",
+                        wonBallonDor: false,
+                        ballonDorReason: "As regras da revista France Football limitavam estritamente a honraria a cidadãos europeus.",
+                        photo: "https://cdn.artphotolimited.com/images/5f60bc53bd40b8173f11e855/1000x1000/diego-maradona-playing-for-argentina-in-1986.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Lothar Matthäus",
+                        fullName: "Lothar Herbert Matthäus",
+                        birth: "21/03/1961",
+                        nationality: "Alemã",
+                        teams: ["Bayern de Munique", "Inter de Milão", "Seleção Alemã"],
+                        bestReason: "Líder implacável e motor técnico da Alemanha Ocidental campeã da Copa do Mundo de 1990 em solo italiano.",
+                        wonBallonDor: true,
+                        photo: "https://i0.wp.com/thesefootballtimes.co/wp-content/uploads/2020/03/matthaus.jpg?fit=1800%2C1300&ssl=1"
+                    }
+                ]
+            },
+            {
+                year: 1991,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Lothar Matthäus",
+                        fullName: "Lothar Herbert Matthäus",
+                        birth: "21/03/1961",
+                        nationality: "Alemã",
+                        teams: ["Bayern de Munique", "Inter de Milão", "Seleção Alemã"],
+                        bestReason: "Manteve nível de excelência tática e liderança inquestionável no meio-campo do Inter de Milão e da seleção alemã.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Neste ano específico, Jean-Pierre Papin ficou com a Bola de Ouro devido à sua veia artilheira impressionante pelo Olympique de Marseille.",
+                        photo: "https://i0.wp.com/thesefootballtimes.co/wp-content/uploads/2020/03/matthaus.jpg?fit=1800%2C1300&ssl=1"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Jean-Pierre Papin",
+                        fullName: "Jean-Pierre Papin",
+                        birth: "05/11/1963",
+                        nationality: "Francesa",
+                        teams: ["Olympique de Marseille", "Milan", "Seleção Francesa"],
+                        bestReason: "Famoso por seus gols acrobáticos e precisão cirúrgica na área, guiou o Olympique de Marseille ao topo do futebol francês.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn00JyFHM9eC2FKlmhnN_Ndlsk_i0lawnn5SkODXwFCUuC4SyxbRutRVoo&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1992,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Marco van Basten",
+                        fullName: "Marcel van Basten",
+                        birth: "31/10/1964",
+                        nationality: "Holandesa",
+                        teams: ["Ajax", "Milan", "Seleção Holandesa"],
+                        bestReason: "Conquistou sua terceira Bola de Ouro com exibições estelares pelo Milan e categoria técnica incomparável no ataque.",
+                        wonBallonDor: true,
+                        photo: "https://static.wixstatic.com/media/783e64_82380db26f53489babf8d2da6ecee465~mv2.jpg/v1/fill/w_568,h_816,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/783e64_82380db26f53489babf8d2da6ecee465~mv2.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1993,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Roberto Baggio",
+                        fullName: "Roberto Baggio",
+                        birth: "18/02/1967",
+                        nationality: "Italiana",
+                        teams: ["Juventus", "Milan", "Seleção Italiana"],
+                        bestReason: "O 'Divinho' encantou a todos com sua habilidade artística, dribles curtos mágicos e gols decisivos pela Juventus.",
+                        wonBallonDor: true,
+                        photo: "https://calciopedia.com.br/wp-content/uploads/2010/03/16928401-scaled.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1994,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Romário",
+                        fullName: "Romário de Souza Faria",
+                        birth: "29/01/1966",
+                        nationality: "Brasileira",
+                        teams: ["Vasco", "Barcelona", "Seleção Brasileira"],
+                        bestReason: "O 'Baixinho' foi absolutamente gênio na Copa do Mundo de 1994 nos Estados Unidos, marcando gols decisivos e liderando o Brasil ao tetracampeonato.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Até aquele ano, jogadores não europeus não podiam concorrer à Bola de Ouro, regra que mudaria logo em seguida.",
+                        photo: "https://m.media-amazon.com/images/M/MV5BZjk2Y2U1MGItNDJlNC00YjkxLTgxYTktYjVhMmM4MWVkOWJjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Hristo Stoichkov",
+                        fullName: "Hristo Stoychkov Stoyanov",
+                        birth: "08/02/1966",
+                        nationality: "Búlgara",
+                        teams: ["CSKA Sofia", "Barcelona", "Seleção Búlgara"],
+                        bestReason: "Liderou a histórica seleção da Bulgária às semifinais da Copa de 1994 e brilhou intensamente no 'Dream Team' do Barcelona.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-9Ict3wJzaXluljbcBs-sGfulpgM423H5-AlR_u9LCp0EdZVNRKrRq6wp_kxSeSihk7bOed7IjCTZymLoA3Urvtlnq-UMy_Pa8lUdgA&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1995,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "George Weah",
+                        fullName: "George Manneh Oppong Ousman Weah",
+                        birth: "01/10/1966",
+                        nationality: "Liberiana",
+                        teams: ["Paris Saint-Germain", "Milan", "Seleção Liberiana"],
+                        bestReason: "Potência física formidável, velocidade imparável e gols históricos, tornando-se o primeiro africano a vencer o prêmio após a mudança nas regras.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpRuaqaGyP6s-shO4avDOv5yroNKQUWSLqJhyRJwb7maEn0bmIMNcIA4jg&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1996,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Ronaldo",
+                        fullName: "Ronaldo Luís Nazário de Lima",
+                        birth: "18/09/1976",
+                        nationality: "Brasileira",
+                        teams: ["Barcelona", "Inter de Milão", "Real Madrid", "Seleção Brasileira"],
+                        bestReason: "Fenômeno absoluto com arrancadas devastadoras, dribles em velocidade impressionantes e média de gols assustadora logo em sua primeira temporada europeia.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Matthias Sammer levou a Bola de Ouro daquele ano por ter sido o líbero e grande líder da Alemanha campeã da Eurocopa.",
+                        photo: "https://cdn.conmebol.com/wp-content/uploads/2022/09/R9.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Matthias Sammer",
+                        fullName: "Matthias Sammer",
+                        birth: "05/09/1967",
+                        nationality: "Alemã",
+                        teams: ["Borussia Dortmund", "Seleção Alemã"],
+                        bestReason: "Atuação soberba como líbero organizador, comandando a retaguarda da Alemanha na conquista da Eurocopa de 1996.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoLYCeo0LtzCSm0_zx98Cwcg7Re8cZLdltoscmEYSSvxdlVCeK0kLgKg&s=10"
+                    }
+                ]
+            },
+            {
+                year: 1997,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Ronaldo",
+                        fullName: "Ronaldo Luís Nazário de Lima",
+                        birth: "18/09/1976",
+                        nationality: "Brasileira",
+                        teams: ["Barcelona", "Inter de Milão", "Real Madrid", "Seleção Brasileira"],
+                        bestReason: "Realizou uma temporada individual avassaladora pelo Barcelona e Inter de Milão, sendo amplamente considerado imparável para qualquer defesa.",
+                        wonBallonDor: true,
+                        photo: "https://cdn.conmebol.com/wp-content/uploads/2022/09/R9.jpeg"
+                    }
+                ]
+            },
+            {
+                year: 1998,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Zinedine Zidane",
+                        fullName: "Zinedine Yazid Zidane",
+                        birth: "23/06/1972",
+                        nationality: "Francesa",
+                        teams: ["Juventus", "Real Madrid", "Seleção Francesa"],
+                        bestReason: "Marcou dois gols de cabeça na final da Copa do Mundo de 1998, conduzindo a França ao seu primeiro título mundial em Paris com extrema elegância.",
+                        wonBallonDor: true,
+                        photo: "https://cdn.artphotolimited.com/images/59888232b0ba742a2efde168/1000x1000/zinedine-zidane-france-ukraine.jpg"
+                    }
+                ]
+            },
+            {
+                year: 1999,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Rivaldo",
+                        fullName: "Rivaldo Vítor Borba Ferreira",
+                        birth: "19/04/1972",
+                        nationality: "Brasileira",
+                        teams: ["Barcelona", "Milan", "Seleção Brasileira"],
+                        bestReason: "Desfilou genialidade técnica, chutes indefensáveis de longa distância e conduziu o Barcelona ao título espanhol com exibições antológicas.",
+                        wonBallonDor: true,
+                        photo: "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/01/rivaldo-barcelona-1999-e1737308158796.jpg?w=1200&h=900&crop=1"
+                    }
+                ]
+            },
+            {
+                year: 2000,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Zinedine Zidane",
+                        fullName: "Zinedine Yazid Zidane",
+                        birth: "23/06/1972",
+                        nationality: "Francesa",
+                        teams: ["Juventus", "Real Madrid", "Seleção Francesa"],
+                        bestReason: "Foi o maestro supremo da seleção francesa na conquista brilhante da Eurocopa de 2000, esbanjando dribles de classe mundial.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Luís Figo conquistou a Bola de Ouro naquele ano após grande temporada e transferência polêmica para o Real Madrid.",
+                        photo: "https://cdn.artphotolimited.com/images/59888232b0ba742a2efde168/1000x1000/zinedine-zidane-france-ukraine.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Luís Figo",
+                        fullName: "Luís Filipe Madeira Caeiro Figo",
+                        birth: "04/11/1972",
+                        nationality: "Portuguesa",
+                        teams: ["Barcelona", "Real Madrid", "Inter de Milão", "Seleção Portuguesa"],
+                        bestReason: "Extremamente regular, decisivo e letal nas jogadas de linha de fundo, sendo o motor técnico de Barça e Real.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0bb1k17lvI5oyoWnYBpql-mWjUZ1UjWp5dli87igZzdtHTZVzhAi2JiCUOse-fct8Nj-g3davDt7xvJ5BNnHzaD3s7Xvu6FhS4wqP4Dg&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2001,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Ronaldo",
+                        fullName: "Ronaldo Luís Nazário de Lima",
+                        birth: "18/09/1976",
+                        nationality: "Brasileira",
+                        teams: ["Inter de Milão", "Real Madrid", "Seleção Brasileira"],
+                        bestReason: "Superou graves lesões no joelho para retornar aos gramados demonstrando resiliência e mantendo seu instinto artilheiro letal.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Michael Owen levou a Bola de Ouro de 2001 após conquistar múltiplos títulos de copas com o Liverpool.",
+                        photo: "https://cdn.conmebol.com/wp-content/uploads/2022/09/R9.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Michael Owen",
+                        fullName: "Michael James Owen",
+                        birth: "14/12/1979",
+                        nationality: "Inglesa",
+                        teams: ["Liverpool", "Real Madrid", "Seleção Inglesa"],
+                        bestReason: "Velocidade fulminante e gols decisivos que deram ao Liverpool uma quádrupla coroa em torneios de copas.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnyEpVo6EOzt6z4ubR5tVW_5Mkf7t9avzuLcoh76h7cA&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2002,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Ronaldo",
+                        fullName: "Ronaldo Luís Nazário de Lima",
+                        birth: "18/09/1976",
+                        nationality: "Brasileira",
+                        teams: ["Inter de Milão", "Real Madrid", "Seleção Brasileira"],
+                        bestReason: "Artilheiro supremo e herói da Copa do Mundo de 2002 na Coreia e Japão, marcando os dois gols da vitória na final contra a Alemanha.",
+                        wonBallonDor: true,
+                        photo: "https://cdn.conmebol.com/wp-content/uploads/2022/09/R9.jpeg"
+                    }
+                ]
+            },
+            {
+                year: 2003,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Thierry Henry",
+                        fullName: "Thierry Daniel Henry",
+                        birth: "17/08/1977",
+                        nationality: "Francesa",
+                        teams: ["Arsenal", "Barcelona", "Seleção Francesa"],
+                        bestReason: "Fez uma temporada extraordinária e inesquecível pelo Arsenal ('The Invincibles'), acumulando gols fantásticos e assistências.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Pavel Nedvěd levou a Bola de Ouro graças à sua liderança incansável na campanha da Juventus rumo à final da Liga dos Campeões.",
+                        photo: "https://editorial.uefa.com/resources/01ed-0e8ec17af5f6-6683fb2daef7-1000/thierry_henry_arsenal_fc_france_2006_.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Pavel Nedvěd",
+                        fullName: "Pavel Nedvěd",
+                        birth: "30/08/1972",
+                        nationality: "Tcheca",
+                        teams: ["Lazio", "Juventus", "Seleção Tcheca"],
+                        bestReason: "Energia inexgotável, chutes potentes de longa distância e raça pura no meio-campo da Juventus.",
+                        wonBallonDor: true,
+                        photo: "https://upload.wikimedia.org/wikipedia/commons/4/46/Pavel_Nedv%C4%9Bd.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original"
+                    }
+                ]
+            },
+            {
+                year: 2004,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Ronaldinho",
+                        fullName: "Ronaldo de Assis Moreira",
+                        birth: "21/03/1980",
+                        nationality: "Brasileira",
+                        teams: ["Barcelona", "Milan", "Seleção Brasileira"],
+                        bestReason: "Iniciou sua era mágica no Barcelona, revolucionando o clube catalão com dribles desconcertantes, alegria contagiante e genialidade pura.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Andriy Shevchenko venceu a Bola de Ouro daquele ano após uma temporada espetacular de artilharia pelo Milan.",
+                        photo: "https://cdn.conmebol.com/wp-content/uploads/2018/01/roe_.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Andriy Shevchenko",
+                        fullName: "Andriy Mykolayovych Shevchenko",
+                        birth: "29/09/1976",
+                        nationality: "Ucraniana",
+                        teams: ["Milan", "Chelsea", "Seleção Ucraniana"],
+                        bestReason: "Faro de gol implacável e extrema precisão nas finalizações, guiando o Milan ao topo da Serie A e da Europa.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0_vcHhq9IRenAJjXAG_7ybCbjKLHPriHQmzlPKb4J6VYXxbjflk99FP4&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2005,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Ronaldinho",
+                        fullName: "Ronaldo de Assis Moreira",
+                        birth: "21/03/1980",
+                        nationality: "Brasileira",
+                        teams: ["Barcelona", "Milan", "Seleção Brasileira"],
+                        bestReason: "Aplaudido de pé no Santiago Bernabéu após uma exibição de gala, conduziu o Barcelona ao título espanhol e encantou o planeta com passes mágicos.",
+                        wonBallonDor: true,
+                        photo: "https://cdn.conmebol.com/wp-content/uploads/2018/01/roe_.jpg"
+                    }
+                ]
+            },
+            {
+                year: 2006,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Fabio Cannavaro",
+                        fullName: "Fabio Cannavaro",
+                        birth: "13/09/1973",
+                        nationality: "Italiana",
+                        teams: ["Juventus", "Real Madrid", "Seleção Italiana"],
+                        bestReason: "Zagueiro intransponível, realizou uma Copa do Mundo perfeita em 2006, capitaneando a Itália rumo ao tetracampeonato mundial.",
+                        wonBallonDor: true,
+                        photo: "https://m.media-amazon.com/images/M/MV5BYTMxZjQ4ZWMtNTAzNy00YjhkLWEwYmItZWExN2RjYjUyNjg5XkEyXkFqcGc@._V1_.jpg"
+                    }
+                ]
+            },
+            {
+                year: 2007,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Kaká",
+                        fullName: "Ricardo Izecson dos Santos Leite",
+                        birth: "22/04/1982",
+                        nationality: "Brasileira",
+                        teams: ["São Paulo", "Milan", "Real Madrid", "Seleção Brasileira"],
+                        bestReason: "Arrancadas em velocidade impressionantes, visão de jogo e atuações memoráveis que coroaram o Milan campeão da Liga dos Campeões.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv9uzcNsqNEJr9phLOtaH3een9HKcQM4EEDVe6v-PaLE4nUianrt5Inh8n&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2008,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Cristiano Ronaldo",
+                        fullName: "Cristiano Ronaldo dos Santos Aveiro",
+                        birth: "05/02/1985",
+                        nationality: "Portuguesa",
+                        teams: ["Manchester United", "Real Madrid", "Juventus", "Seleção Portuguesa"],
+                        bestReason: "Marcou 42 gols na temporada, conquistando a Liga dos Campeões e a Premier League com o Manchester United de forma esmagadora.",
+                        wonBallonDor: true,
+                        photo: "https://editorial.uefa.com/resources/0252-0f88920dd3cd-01edcb1a4758-1000/2024877_w1.jpeg"
+                    }
+                ]
+            },
+            {
+                year: 2009,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Lionel Messi",
+                        fullName: "Lionel Andrés Messi Cuccittini",
+                        birth: "24/06/1987",
+                        nationality: "Argentina",
+                        teams: ["Barcelona", "Paris Saint-Germain", "Inter Miami", "Seleção Argentina"],
+                        bestReason: "Foi a alma da histórica temporada do 'Sextete' do Barcelona sob o comando de Pep Guardiola, marcando gols decisivos em todas as frentes.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxSGGwuw7UMLQM1ZgNunhPDo9k-z4oc-VDPr1ZKMzBuC-hH0XBIeOcwWQ5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2010,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Lionel Messi",
+                        fullName: "Lionel Andrés Messi Cuccittini",
+                        birth: "24/06/1987",
+                        nationality: "Argentina",
+                        teams: ["Barcelona", "Paris Saint-Germain", "Inter Miami", "Seleção Argentina"],
+                        bestReason: "Exibição constante de genialidade pura, dribles em espaço reduzidíssimo e média impressionante de gols pelo Barcelona.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxSGGwuw7UMLQM1ZgNunhPDo9k-z4oc-VDPr1ZKMzBuC-hH0XBIeOcwWQ5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2011,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Lionel Messi",
+                        fullName: "Lionel Andrés Messi Cuccittini",
+                        birth: "24/06/1987",
+                        nationality: "Argentina",
+                        teams: ["Barcelona", "Paris Saint-Germain", "Inter Miami", "Seleção Argentina"],
+                        bestReason: "Conduziu o Barcelona a mais uma conquista impecável da Liga dos Campeões com uma atuação antológica na final contra o Manchester United.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxSGGwuw7UMLQM1ZgNunhPDo9k-z4oc-VDPr1ZKMzBuC-hH0XBIeOcwWQ5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2012,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Lionel Messi",
+                        fullName: "Lionel Andrés Messi Cuccittini",
+                        birth: "24/06/1987",
+                        nationality: "Argentina",
+                        teams: ["Barcelona", "Paris Saint-Germain", "Inter Miami", "Seleção Argentina"],
+                        bestReason: "Bateu o recorde mundial histórico ao marcar impressionantes 91 gols em um único ano civil, operando em um nível sobre-humano.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxSGGwuw7UMLQM1ZgNunhPDo9k-z4oc-VDPr1ZKMzBuC-hH0XBIeOcwWQ5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2013,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Cristiano Ronaldo",
+                        fullName: "Cristiano Ronaldo dos Santos Aveiro",
+                        birth: "05/02/1985",
+                        nationality: "Portuguesa",
+                        teams: ["Manchester United", "Real Madrid", "Juventus", "Seleção Portuguesa"],
+                        bestReason: "Desempenho artilheiro monstruoso pelo Real Madrid e atuações heroicas na repescagem da Copa do Mundo por Portugal.",
+                        wonBallonDor: true,
+                        photo: "https://editorial.uefa.com/resources/0252-0f88920dd3cd-01edcb1a4758-1000/2024877_w1.jpeg"
+                    }
+                ]
+            },
+            {
+                year: 2014,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Cristiano Ronaldo",
+                        fullName: "Cristiano Ronaldo dos Santos Aveiro",
+                        birth: "05/02/1985",
+                        nationality: "Portuguesa",
+                        teams: ["Manchester United", "Real Madrid", "Juventus", "Seleção Portuguesa"],
+                        bestReason: "Bateu o recorde de gols em uma única edição da Liga dos Campeões (17 gols), conquistando a tão sonhada 'La Décima' com o Real Madrid.",
+                        wonBallonDor: true,
+                        photo: "https://editorial.uefa.com/resources/0252-0f88920dd3cd-01edcb1a4758-1000/2024877_w1.jpeg"
+                    }
+                ]
+            },
+            {
+                year: 2015,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Lionel Messi",
+                        fullName: "Lionel Andrés Messi Cuccittini",
+                        birth: "24/06/1987",
+                        nationality: "Argentina",
+                        teams: ["Barcelona", "Paris Saint-Germain", "Inter Miami", "Seleção Argentina"],
+                        bestReason: "Liderou o aclamado trio MSN rumo a mais uma Tríplice Coroa histórica pelo Barcelona com jogadas geniais e gols decisivos.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxSGGwuw7UMLQM1ZgNunhPDo9k-z4oc-VDPr1ZKMzBuC-hH0XBIeOcwWQ5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2016,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Cristiano Ronaldo",
+                        fullName: "Cristiano Ronaldo dos Santos Aveiro",
+                        birth: "05/02/1985",
+                        nationality: "Portuguesa",
+                        teams: ["Manchester United", "Real Madrid", "Juventus", "Seleção Portuguesa"],
+                        bestReason: "Conquistou a Liga dos Campeões com o Real Madrid e levou a seleção de Portugal ao seu primeiro e inédito título da Eurocopa.",
+                        wonBallonDor: true,
+                        photo: "https://editorial.uefa.com/resources/0252-0f88920dd3cd-01edcb1a4758-1000/2024877_w1.jpeg"
+                    }
+                ]
+            },
+            {
+                year: 2017,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Cristiano Ronaldo",
+                        fullName: "Cristiano Ronaldo dos Santos Aveiro",
+                        birth: "05/02/1985",
+                        nationality: "Portuguesa",
+                        teams: ["Manchester United", "Real Madrid", "Juventus", "Seleção Portuguesa"],
+                        bestReason: "Decisivo como nunca na fase mata-mata da Liga dos Campeões, guiando o Real Madrid ao bicampeonato consecutivo do torneio.",
+                        wonBallonDor: true,
+                        photo: "https://editorial.uefa.com/resources/0252-0f88920dd3cd-01edcb1a4758-1000/2024877_w1.jpeg"
+                    }
+                ]
+            },
+            {
+                year: 2018,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Cristiano Ronaldo",
+                        fullName: "Cristiano Ronaldo dos Santos Aveiro",
+                        birth: "05/02/1985",
+                        nationality: "Portuguesa",
+                        teams: ["Manchester United", "Real Madrid", "Juventus", "Seleção Portuguesa"],
+                        bestReason: "Foi o artilheiro implacável do Real Madrid na conquista do tricampeonato consecutivo da Liga dos Campeões, marcando gols históricos como a bicicleta contra a Juventus.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Luka Modrić acabou levando a Bola de Ouro naquele ano devido à sua excelente temporada e ao vice-campeonato mundial com a Croácia na Copa do Mundo.",
+                        photo: "https://editorial.uefa.com/resources/0252-0f88920dd3cd-01edcb1a4758-1000/2024877_w1.jpeg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Luka Modrić",
+                        fullName: "Luka Modrić",
+                        birth: "09/09/1985",
+                        nationality: "Croata",
+                        teams: ["Tottenham", "Real Madrid", "Seleção Croata"],
+                        bestReason: "Maestro absoluto no meio-campo, conduziu o Real Madrid na Champions e fez campanha histórica levando a Croácia à final da Copa do Mundo.",
+                        wonBallonDor: true,
+                        photo: "https://a3.espncdn.com/combiner/i?img=%2Fphoto%2F2023%2F0428%2Fr1165559_1296x729_16%2D9.jpg"
+                    }
+                ]
+            },
+            {
+                year: 2019,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Lionel Messi",
+                        fullName: "Lionel Andrés Messi Cuccittini",
+                        birth: "24/06/1987",
+                        nationality: "Argentina",
+                        teams: ["Barcelona", "Paris Saint-Germain", "Inter Miami", "Seleção Argentina"],
+                        bestReason: "Desempenho individual escandaloso no Campeonato Espanhol e na Liga dos Campeões, exibindo uma capacidade única de desequilibrar partidas.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxSGGwuw7UMLQM1ZgNunhPDo9k-z4oc-VDPr1ZKMzBuC-hH0XBIeOcwWQ5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2020,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Robert Lewandowski",
+                        fullName: "Robert Lewandowski",
+                        birth: "21/08/1988",
+                        nationality: "Polonesa",
+                        teams: ["Borussia Dortmund", "Bayern de Munique", "Barcelona", "Seleção Polonesa"],
+                        bestReason: "Foi a máquina de gols incontestável na campanha perfeita do Bayern de Munique campeão da Liga dos Campeões da UEFA.",
+                        wonBallonDor: false,
+                        ballonDorReason: "A edição da Bola de Ouro de 2020 foi cancelada pela revista France Football devido às paralisações causadas pela pandemia global de COVID-19.",
+                        photo: "https://i.metroimg.com/AJ8t-bzooAsBxBnMzaCAFVpLLtzYyZ8Iyh3URKKGQdw/w:600/q:85/f:webp/plain/https://images.metroimg.com/2025/07/30142247/Lewandowski-Barcelona-2.jpg"
+                    }
+                ]
+            },
+            {
+                year: 2021,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Robert Lewandowski",
+                        fullName: "Robert Lewandowski",
+                        birth: "21/08/1988",
+                        nationality: "Polonesa",
+                        teams: ["Borussia Dortmund", "Bayern de Munique", "Barcelona", "Seleção Polonesa"],
+                        bestReason: "Bateu o recorde histórico de Gerd Müller de gols em uma única temporada da Bundesliga (41 gols), mantendo média artilheira assustadora.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Lionel Messi acabou vencendo a votação da Bola de Ouro deste ano após finalmente conquistar seu primeiro título oficial com a seleção principal da Argentina (Copa América).",
+                        photo: "https://i.metroimg.com/AJ8t-bzooAsBxBnMzaCAFVpLLtzYyZ8Iyh3URKKGQdw/w:600/q:85/f:webp/plain/https://images.metroimg.com/2025/07/30142247/Lewandowski-Barcelona-2.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Lionel Messi",
+                        fullName: "Lionel Andrés Messi Cuccittini",
+                        birth: "24/06/1987",
+                        nationality: "Argentina",
+                        teams: ["Barcelona", "Paris Saint-Germain", "Inter Miami", "Seleção Argentina"],
+                        bestReason: "Conquistou a Copa América com a Argentina sendo o artilheiro e craque do torneio, além de liderar estatísticas na Europa.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxSGGwuw7UMLQM1ZgNunhPDo9k-z4oc-VDPr1ZKMzBuC-hH0XBIeOcwWQ5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2022,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Karim Benzema",
+                        fullName: "Karim Mostafa Benzema",
+                        birth: "19/12/1987",
+                        nationality: "Francesa",
+                        teams: ["Lyon", "Real Madrid", "Seleção Francesa"],
+                        bestReason: "Realizou uma das temporadas de mata-mata de Champions League mais clutch da história, com viradas épicas e hat-tricks decisivos pelo Real Madrid.",
+                        wonBallonDor: true,
+                        photo: "https://tntsports.cl/__export/1679697248525/sites/esporteinterativo/img/2022/08/25/benzema_2022.jpg_554688468.jpg"
+                    }
+                ]
+            },
+            {
+                year: 2023,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Lionel Messi",
+                        fullName: "Lionel Andrés Messi Cuccittini",
+                        birth: "24/06/1987",
+                        nationality: "Argentina",
+                        teams: ["Barcelona", "Paris Saint-Germain", "Inter Miami", "Seleção Argentina"],
+                        bestReason: "Coroou sua carreira lendária liderando a Seleção Argentina à conquista apoteótica da Copa do Mundo do Catar em 2022, com atuações de gala.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxSGGwuw7UMLQM1ZgNunhPDo9k-z4oc-VDPr1ZKMzBuC-hH0XBIeOcwWQ5&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2024,
+                players: [
+                    {
+                        role: "O Melhor do Mundo",
+                        name: "Vinícius Júnior",
+                        fullName: "Vinícius José Paixão de Oliveira Junior",
+                        birth: "12/07/2000",
+                        nationality: "Brasileira",
+                        teams: ["Flamengo", "Real Madrid", "Seleção Brasileira"],
+                        bestReason: "Desequilibrante em partidas decisivas, marcando gol na final da Liga dos Campeões e sendo o motor ofensivo do Real Madrid.",
+                        wonBallonDor: false,
+                        ballonDorReason: "Rodri levou a Bola de Ouro devido à sua consistência tática impecável e títulos cruciais pelo Manchester City e pela Espanha na Eurocopa.",
+                        photo: "https://goread.com.br/wp-content/uploads/2024/06/vini-jr-com-a-medalha-de-campeao-da-champions-apos-o-titulo-do-real-madrid-1717283719398_v2_3x4-960x1000-1.jpg"
+                    },
+                    {
+                        role: "Bola de Ouro (France Football)",
+                        name: "Rodri",
+                        fullName: "Rodrigo Hernández Cascante",
+                        birth: "22/06/1996",
+                        nationality: "Espanhola",
+                        teams: ["Atlético de Madrid", "Villarreal", "Manchester City", "Seleção Espanhola"],
+                        bestReason: "Pilar absoluto de equilíbrio no meio-campo, fundamental nas conquistas do Manchester City e da Eurocopa com a Espanha.",
+                        wonBallonDor: true,
+                        photo: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Rodri_Argentina_v_Spain_19_July_2026-187_%28cropped%29.jpg"
+                    }
+                ]
+            },
+            {
+                year: 2025,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Ousmane Dembélé",
+                        fullName: "Masour Ousmane Dembélé",
+                        birth: "15/05/1997",
+                        nationality: "Francesa",
+                        teams: ["Borussia Dortmund", "Barcelona", "Paris Saint-Germain", "Seleção Francesa"],
+                        bestReason: "Velocidade impressionante, dribles desconcertantes e protagonismo absoluto na condução do Paris Saint-Germain ao topo do futebol europeu.",
+                        wonBallonDor: true,
+                        photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSZDy3Ao0FnRM0xgfidVogZIrW6gVMFXt81_0DrpEXJw&s=10"
+                    }
+                ]
+            },
+            {
+                year: 2026,
+                players: [
+                    {
+                        role: "O Melhor do Mundo & Bola de Ouro",
+                        name: "Harry Kane",
+                        fullName: "Harry Edward Kane",
+                        birth: "28/07/1993",
+                        nationality: "Inglesa",
+                        teams: ["Tottenham", "Bayern de Munique", "Seleção Inglesa"],
+                        bestReason: "Centroavante completo, letal na finalização e exímio na armação de jogadas, consagrando-se no topo do futebol mundial em 2026.",
+                        wonBallonDor: true,
+                        photo: "https://static.gazetaesportiva.com/uploads/2026/02/AFP__20260228__99D29WC__v1__HighRes__FblGerBundesligaDortmundBayernMunich.webp"
+                    }
+                ]
+            }
+        ];
+
+        const timelineGrid = document.getElementById('timelineGrid');
+        const rankingGrid = document.getElementById('rankingGrid');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        function calculateRanking() {
+            const counts = {};
+            historyData.forEach(era => {
+                era.players.forEach(p => {
+                    counts[p.name] = (counts[p.name] || 0) + 1;
+                });
+            });
+
+            const sortedRanking = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+
+            rankingGrid.innerHTML = '';
+            sortedRanking.forEach(([name, count], index) => {
+                const rankCard = document.createElement('div');
+                rankCard.className = 'ranking-card';
+                rankCard.innerHTML = `
+                    <div class="ranking-position">#${index + 1}</div>
+                    <div class="ranking-info">
+                        <h4>${name}</h4>
+                        <p>${count} ${count === 1 ? 'aparição' : 'aparições'}</p>
+                    </div>
+                `;
+                rankingGrid.appendChild(rankCard);
+            });
+        }
+
+        function renderCards(dataToRender) {
+            timelineGrid.innerHTML = '';
+            if (dataToRender.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+            noResults.style.display = 'none';
+
+            dataToRender.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'era-card';
+
+                let playersHTML = '';
+                item.players.forEach((player, pIdx) => {
+                    playersHTML += `
+                        <div class="player-entry" onclick="openPlayerModal(${item.year}, ${pIdx})">
+                            <div class="player-role">${player.role}</div>
+                            <div class="player-name">
+                                ${player.name}
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div>
+                        <div class="era-year">
+                            ${item.year}
+                            <span>${item.players.length > 1 ? 'Destaques' : 'Lenda'}</span>
+                        </div>
+                        <div class="players-list">
+                            ${playersHTML}
+                        </div>
+                    </div>
+                `;
+                timelineGrid.appendChild(card);
+            });
+        }
+
+        renderCards(historyData);
+        calculateRanking();
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase().trim();
+            if (!term) {
+                renderCards(historyData);
+                return;
+            }
+
+            const filtered = historyData.map(era => {
+                const matchedPlayers = era.players.filter(p => 
+                    p.name.toLowerCase().includes(term) ||
+                    p.fullName.toLowerCase().includes(term) ||
+                    p.teams.some(t => t.toLowerCase().includes(term)) ||
+                    era.year.toString().includes(term)
+                );
+                if (matchedPlayers.length > 0) {
+                    return { ...era, players: matchedPlayers };
+                }
+                return null;
+            }).filter(Boolean);
+
+            renderCards(filtered);
+        });
+
+        const playerModal = document.getElementById('playerModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalAvatar = document.getElementById('modalAvatar');
+        const modalFullName = document.getElementById('modalFullName');
+        const modalBirth = document.getElementById('modalBirth');
+        const modalNationality = document.getElementById('modalNationality');
+        const modalTeamsContainer = document.getElementById('modalTeamsContainer');
+        const modalBestReason = document.getElementById('modalBestReason');
+        const modalBallonDorContainer = document.getElementById('modalBallonDorContainer');
+        const modalBallonDorReason = document.getElementById('modalBallonDorReason');
+
+        window.openPlayerModal = function(year, playerIndex) {
+            const eraObj = historyData.find(e => e.year === year);
+            if (!eraObj) return;
+            const player = eraObj.players[playerIndex];
+            if (!player) return;
+
+            modalSubtitle.textContent = `Ano ${year} — ${player.role}`;
+            modalTitle.textContent = player.name;
+            modalAvatar.src = player.photo;
+            modalFullName.textContent = player.fullName;
+            modalBirth.textContent = player.birth;
+            modalNationality.textContent = player.nationality;
+            modalBestReason.textContent = player.bestReason;
+
+            modalTeamsContainer.innerHTML = '';
+            player.teams.forEach(team => {
+                const teamItem = document.createElement('div');
+                teamItem.className = 'club-badge-item';
+                teamItem.innerHTML = `
+                    <i class="fa-solid fa-shield-halved" style="color: var(--gold); font-size: 0.9rem;"></i>
+                    <span>${team}</span>
+                `;
+                modalTeamsContainer.appendChild(teamItem);
+            });
+
+            if (!player.wonBallonDor && player.ballonDorReason) {
+                modalBallonDorReason.textContent = player.ballonDorReason;
+                modalBallonDorContainer.style.display = 'block';
+            } else {
+                modalBallonDorContainer.style.display = 'none';
+            }
+
+            playerModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            playerModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        playerModal.addEventListener('click', (e) => {
+            if (e.target === playerModal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && playerModal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
